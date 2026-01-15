@@ -1,0 +1,26 @@
+
+GET http://localhost:5148/games
+###
+GET http://localhost:5148/games/1
+###
+POST http://localhost:5148/games
+Content-Type: application/json
+
+{
+    "title": "New Gam2e.New Gam2e.New Gam2e.New Gam2e.New Gam2e.New Gam2e.",
+    "genre": "Adventure",
+    "price": 159.99,
+    "releaseDate": "2024-07-01"
+}
+### 
+PUT http://localhost:5148/games/6
+Content-Type: application/json
+
+{
+    "title": "Updated Game Title",
+    "genre": "Action-Adventure",
+    "price": 49.99,
+    "releaseDate": "2024-08-15"
+}
+###
+DELETE http://localhost:5148/games/0
