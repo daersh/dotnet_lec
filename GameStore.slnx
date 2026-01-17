@@ -2,4 +2,5 @@
   <Folder Name="/GameStore/">
     <Project Path="GameStore/GameStore.Api/GameStore.Api.csproj" />
   </Folder>
+  <Project Path="Crud.Api/Crud.Api.csproj" />
 </Solution>
