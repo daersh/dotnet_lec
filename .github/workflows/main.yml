@@ -1,0 +1,35 @@
+name: CI/CD to Oracle Cloud
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # 1. OCI CLI 및 자격 증명 설정
+      - name: Configure OCI PREREQUISITES
+        uses: oracle-actions/setup-oci@v1.0
+        with:
+          user_ocid: ${{ secrets.OCI_USER_OCID }}
+          tenancy_ocid: ${{ secrets.OCI_TENANCY_OCID }}
+          fingerprint: ${{ secrets.OCI_FINGERPRINT }}
+          private_key: ${{ secrets.OCI_KEY_FILE }}
+          region: ${{ secrets.OCI_REGION }}
+
+      # 2. 컨테이너 이미지 빌드 및 OCIR 푸시
+      - name: Build and Push Docker Image
+        run: |
+          echo ${{ secrets.OCIR_AUTH_TOKEN }} | docker login ${{ secrets.OCI_REGION }}.ocir.io -u ${{ secrets.OCIR_USERNAME }} --password-stdin
+          docker build -t ${{ secrets.OCI_REGION }}.ocir.io/<tenancy>/<repo-name>:${{ github.sha }} .
+          docker push ${{ secrets.OCI_REGION }}.ocir.io/<tenancy>/<repo-name>:${{ github.sha }}
+
+      # 3. 배포 (예: Container Instance 재시작 또는 OKE 배포)
+      - name: Deploy to OCI
+        run: |
+          # 여기에 배포 스크립트를 작성합니다.
+          # 예: OKE(쿠버네티스)의 경우 kubectl set image ...
